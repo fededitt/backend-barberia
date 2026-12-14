@@ -1,0 +1,232 @@
+<section class="turnos">
+
+    <div class="turnos-header">
+        <span>{{business.name}}</span>
+        <h1>RESERVAR TURNO</h1>
+        <p>Elegí el servicio, profesional y horario que mejor se adapte a vos.</p>
+    </div>
+
+    <div class="turnos-progreso">
+        <div class="paso activo"><span>1</span><p>Servicio</p></div>
+        <div class="linea"></div>
+        <div class="paso"><span>2</span><p>Barbero</p></div>
+        <div class="linea"></div>
+        <div class="paso"><span>3</span><p>Fecha</p></div>
+        <div class="linea"></div>
+        <div class="paso"><span>4</span><p>Horario</p></div>
+        <div class="linea"></div>
+        <div class="paso"><span>5</span><p>Datos</p></div>
+    </div>
+
+    <div class="turnos-contenedor" id="turnos-contenedor" data-working-days="{{workingDays}}">
+
+        <!-- PASO 1: SERVICIO -->
+        <div id="paso-servicio" class="turno-paso activo">
+            <div class="paso-header">
+                <span>PASO 1</span>
+                <h2>Elegí tu servicio</h2>
+                <p>Seleccioná el servicio que querés realizarte.</p>
+            </div>
+
+            <div id="servicios-container" class="servicios-turno">
+                {{#each services}}
+                <article class="servicio-turno-card" data-id="{{_id}}" data-name="{{name}}" data-duration="{{duration}}" data-price="{{price}}">
+                    <div class="servicio-turno-info">
+                        <span>{{duration}} min</span>
+                        <h3>{{name}}</h3>
+                        <p>{{description}}</p>
+                        <strong>${{price}}</strong>
+                    </div>
+                </article>
+                {{else}}
+                <div class="sin-horarios">
+                    <h3>Todavía no hay servicios disponibles</h3>
+                    <p>Volvé a intentar en unos minutos.</p>
+                </div>
+                {{/each}}
+            </div>
+
+            <div class="paso-footer">
+                <button id="btn-servicio" class="btn-turno" disabled>Continuar</button>
+            </div>
+        </div>
+
+        <!-- PASO 2: BARBERO -->
+        <div id="paso-barbero" class="turno-paso">
+            <div class="paso-header">
+                <span>PASO 2</span>
+                <h2>Elegí tu barbero</h2>
+                <p>Seleccioná el profesional con el que querés realizarte el servicio.</p>
+            </div>
+
+            <div id="barberos-container" class="barberos-container">
+                {{#each barbers}}
+                <article class="barbero-card" data-id="{{_id}}" data-name="{{name}}">
+                    <div class="barbero-icono">{{initial}}</div>
+                    <div class="barbero-info">
+                        <h3>{{name}}</h3>
+                        <p>{{specialty}}</p>
+                    </div>
+                </article>
+                {{else}}
+                <div class="sin-horarios">
+                    <h3>No hay barberos disponibles</h3>
+                    <p>Volvé a intentar en unos minutos.</p>
+                </div>
+                {{/each}}
+            </div>
+
+            <div class="paso-botones">
+                <button type="button" id="volver-servicio" class="btn-turno btn-secundario">Volver</button>
+                <button type="button" id="continuar-barbero" class="btn-turno btn-principal" disabled>Continuar</button>
+            </div>
+        </div>
+
+        <!-- PASO 3: FECHA -->
+        <div id="paso-fecha" class="turno-paso">
+            <div class="paso-header">
+                <span>PASO 3</span>
+                <h2>Elegí la fecha</h2>
+                <p>Seleccioná el día en el que querés reservar tu turno.</p>
+            </div>
+
+            <div class="calendario-container">
+                <div class="calendario-header">
+                    <button type="button" id="mes-anterior" class="calendario-btn" aria-label="Mes anterior">‹</button>
+                    <h3 id="mes-actual"></h3>
+                    <button type="button" id="mes-siguiente" class="calendario-btn" aria-label="Mes siguiente">›</button>
+                </div>
+
+                <div class="calendario-semana">
+                    <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                </div>
+
+                <div id="calendario-dias" class="calendario-dias"></div>
+            </div>
+
+            <div class="paso-botones">
+                <button type="button" id="volver-barbero" class="btn-turno btn-secundario">Volver</button>
+                <button type="button" id="continuar-fecha" class="btn-turno btn-principal" disabled>Continuar</button>
+            </div>
+        </div>
+
+        <!-- PASO 4: HORARIO -->
+        <div id="paso-horario" class="turno-paso">
+            <div class="paso-header">
+                <span>PASO 4</span>
+                <h2>Elegí el horario</h2>
+                <p>Seleccioná el horario que preferís para tu turno.</p>
+            </div>
+
+            <p id="horarios-aviso" class="aviso-reserva" hidden></p>
+            <div id="horarios-container" class="horarios-container"></div>
+
+            <div class="paso-botones">
+                <button type="button" id="volver-fecha" class="btn-turno btn-secundario">Volver</button>
+                <button type="button" id="continuar-horario" class="btn-turno btn-principal" disabled>Continuar</button>
+            </div>
+        </div>
+
+        <!-- PASO 5: DATOS -->
+        <div id="paso-datos" class="turno-paso">
+            <div class="paso-header">
+                <span>PASO 5</span>
+                <h2>Completá tus datos</h2>
+                <p>Necesitamos algunos datos para confirmar tu turno.</p>
+            </div>
+
+            <form id="formulario-datos">
+                <div class="datos-grid">
+                    <div class="campo-dato">
+                        <label for="nombre">Nombre y apellido</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+
+                    <div class="campo-dato">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: 11 1234-5678" required>
+                    </div>
+
+                    <div class="campo-dato">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Ej: juan@email.com" required>
+                    </div>
+
+                    <div class="campo-dato">
+                        <label for="comentario">Observaciones <span>(opcional)</span></label>
+                        <textarea id="comentario" name="comentario" maxlength="500" placeholder="¿Querés dejarnos alguna indicación?"></textarea>
+                    </div>
+                </div>
+
+                <div class="paso-botones">
+                    <button type="button" id="volver-horario" class="btn-turno btn-secundario">Volver</button>
+                    <button type="submit" id="confirmar-datos" class="btn-turno btn-principal">Confirmar turno</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- CONFIRMACIÓN -->
+        <div id="paso-confirmacion" class="turno-paso">
+            <div class="paso-header">
+                <span>RESERVA</span>
+                <h2>Confirmá tu turno</h2>
+                <p>Revisá los datos antes de confirmar tu reserva.</p>
+            </div>
+
+            <div class="resumen-turno">
+                <div class="resumen-item"><span>Servicio</span><strong id="resumen-servicio"></strong></div>
+                <div class="resumen-item"><span>Barbero</span><strong id="resumen-barbero"></strong></div>
+                <div class="resumen-item"><span>Fecha</span><strong id="resumen-fecha"></strong></div>
+                <div class="resumen-item"><span>Horario</span><strong id="resumen-horario"></strong></div>
+                <div class="resumen-item"><span>Precio</span><strong id="resumen-precio"></strong></div>
+
+                <div class="resumen-separador"></div>
+
+                <div class="resumen-item"><span>Cliente</span><strong id="resumen-nombre"></strong></div>
+                <div class="resumen-item"><span>Teléfono</span><strong id="resumen-telefono"></strong></div>
+                <div class="resumen-item"><span>Email</span><strong id="resumen-email"></strong></div>
+
+                <div class="resumen-observacion" id="resumen-observacion-container">
+                    <span>Observaciones</span>
+                    <p id="resumen-comentario"></p>
+                </div>
+            </div>
+
+            <p id="reserva-error" class="aviso-reserva error" hidden></p>
+
+            <div class="paso-botones">
+                <button type="button" id="volver-datos" class="btn-turno btn-secundario">Volver</button>
+                <button type="button" id="confirmar-reserva" class="btn-turno btn-principal">Confirmar reserva</button>
+            </div>
+        </div>
+
+        <!-- RESERVA CONFIRMADA -->
+        <div id="reserva-confirmada" class="turno-paso">
+            <div class="reserva-exito">
+                <div class="reserva-icono">✓</div>
+                <span>¡RESERVA CONFIRMADA!</span>
+                <h2>Tu turno fue reservado correctamente</h2>
+                <p>Te esperamos en {{business.name}}.</p>
+
+                <div class="codigo-reserva">
+                    <span>Código de reserva</span>
+                    <strong id="codigo-reserva"></strong>
+                </div>
+
+                <div class="resumen-confirmado">
+                    <div><span>Servicio</span><strong id="final-servicio"></strong></div>
+                    <div><span>Barbero</span><strong id="final-barbero"></strong></div>
+                    <div><span>Fecha</span><strong id="final-fecha"></strong></div>
+                    <div><span>Horario</span><strong id="final-horario"></strong></div>
+                </div>
+
+                <div class="acciones-final">
+                    <button type="button" id="nuevo-turno" class="btn-turno btn-principal">Reservar otro turno</button>
+                    <a id="ver-mis-turnos" class="btn-turno btn-secundario" href="/mis-turnos">Ver mis turnos</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
