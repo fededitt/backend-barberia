@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} | {{business.name}}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/extras.css">
+    {{#each styles}}
+    <link rel="stylesheet" href="{{this}}">
+    {{/each}}
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/logo-favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/logo-favicon.png">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid">
+
+                <a class="navbar-brand d-flex align-items-center" href="/">
+                    <img src="/img/logo-header.png" alt="Logo {{business.name}}" class="logo-header me-2">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavAltMarkup"
+                    aria-controls="navbarNavAltMarkup"
+                    aria-expanded="false"
+                    aria-label="Mostrar menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNavAltMarkup">
+                    <div class="navbar-nav">
+                        <a class="nav-link {{#if nav.home}}active{{/if}}" href="/">Inicio</a>
+                        <a class="nav-link {{#if nav.reservar}}active{{/if}}" href="/reservar">Reservar turno</a>
+                        <a class="nav-link {{#if nav.misTurnos}}active{{/if}}" href="/mis-turnos">Mis turnos</a>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {{{body}}}
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-contenedor">
+
+            <div class="footer-columna footer-marca">
+                <a href="/" class="footer-logo">
+                    <img src="/img/logo-circulo.png" alt="{{business.name}}">
+                </a>
+                <p>{{business.tagline}}</p>
+            </div>
+
+            <div class="footer-columna">
+                <h3>Navegación</h3>
+                <ul class="footer-links">
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/reservar">Reservar turno</a></li>
+                    <li><a href="/mis-turnos">Mis turnos</a></li>
+                    <li><a href="/views/bookings">Panel de administración</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna">
+                <h3>Contacto</h3>
+                <ul class="footer-contacto">
+                    <li><i class="bi bi-geo-alt"></i> {{business.address}}</li>
+                    <li><i class="bi bi-telephone"></i> {{business.phone}}</li>
+                    <li><i class="bi bi-envelope"></i> {{business.email}}</li>
+                </ul>
+            </div>
+
+            <div class="footer-columna footer-redes">
+                <h3>Seguinos</h3>
+                <p>Encontranos en nuestras redes.</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© {{year}} {{business.name}}. Todos los derechos reservados.</p>
+            <p>Diseñado y desarrollado con dedicación.</p>
+        </div>
+
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    {{#each scripts}}
+    <script src="{{this}}" defer></script>
+    {{/each}}
+</body>
+</html>
