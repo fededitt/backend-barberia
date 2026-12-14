@@ -1,0 +1,6 @@
+[
+  { "name": "Lucas", "specialty": "Especialista en fades", "available": true },
+  { "name": "Juan", "specialty": "Estilo clásico", "available": true },
+  { "name": "Martín", "specialty": "Barba y cabello", "available": true },
+  { "name": "Fede", "specialty": "Creativo", "available": true }
+]
