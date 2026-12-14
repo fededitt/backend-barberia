@@ -1,0 +1,156 @@
+/* Panel de administración */
+
+.admin-ancho {
+    width: min(1300px, 96%);
+}
+
+.admin-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.admin-tabs a {
+    padding: 9px 24px;
+    border: 1px solid #333;
+    border-radius: 50px;
+    color: #F7F5F0;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.admin-tabs a:hover,
+.admin-tabs a.activo {
+    border-color: #D4AF37;
+    color: #D4AF37;
+}
+
+.admin-form {
+    background-color: #1A1A1D;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 35px;
+    color: #F7F5F0;
+}
+
+.admin-form h2 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.admin-form select {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background-color: #0D0D0F;
+    color: #fff;
+}
+
+.adm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.adm-card {
+    background-color: #1A1A1D;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 22px;
+    color: #F7F5F0;
+}
+
+.adm-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.adm-card p {
+    color: #999;
+}
+
+.adm-card ul {
+    padding-left: 18px;
+    color: #ccc;
+}
+
+.adm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.adm-btn {
+    padding: 7px 16px;
+    border: 1px solid #D4AF37;
+    border-radius: 20px;
+    background: transparent;
+    color: #D4AF37;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.adm-btn:hover {
+    background: #D4AF37;
+    color: #0D0D0F;
+}
+
+.adm-btn.danger {
+    border-color: #8b3030;
+    color: #d96c6c;
+}
+
+.adm-btn.danger:hover {
+    background: #8b3030;
+    color: #fff;
+}
+
+.adm-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #999;
+    padding: 40px 0;
+}
+
+.adm-tabla-wrap {
+    overflow-x: auto;
+    background-color: #1A1A1D;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.adm-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    color: #F7F5F0;
+}
+
+.adm-tabla th,
+.adm-tabla td {
+    padding: 14px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #2a2a2e;
+}
+
+.adm-tabla th {
+    color: #D4AF37;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.adm-tabla small {
+    display: block;
+    color: #999;
+}
+
+.adm-tabla .col-actions {
+    white-space: nowrap;
+}
+
+.adm-tabla .col-actions .adm-btn + .adm-btn {
+    margin-left: 6px;
+}

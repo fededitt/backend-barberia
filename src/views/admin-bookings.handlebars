@@ -1,0 +1,50 @@
+<section class="mis-turnos admin-ancho">
+
+    <div class="mis-turnos-header">
+        <span>PANEL</span>
+        <h1>RESERVAS</h1>
+        <p>Las reservas nuevas aparecen acá sin recargar la página.</p>
+    </div>
+
+    <nav class="admin-tabs">
+        <a href="/views/services">Servicios</a>
+        <a href="/views/bookings" class="activo">Reservas</a>
+    </nav>
+
+    <div class="adm-tabla-wrap">
+        <table class="adm-tabla">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Cliente</th>
+                    <th>Barbero</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Servicios</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="bookings-body">
+                {{#each bookings}}
+                <tr data-id="{{_id}}">
+                    <td class="col-code">{{code}}</td>
+                    <td class="col-client"><strong>{{clientName}}</strong><small>{{clientEmail}}</small><small>{{clientPhone}}</small></td>
+                    <td class="col-barber">{{barberName}}</td>
+                    <td class="col-date">{{date}}</td>
+                    <td class="col-time">{{time}}</td>
+                    <td class="col-services">{{servicesText}}</td>
+                    <td class="col-status"><span class="estado estado-{{status}}">{{statusLabel}}</span></td>
+                    <td class="col-actions">
+                        {{#if canConfirm}}<button type="button" class="adm-btn confirm">Confirmar</button>{{/if}}
+                        {{#if canCancel}}<button type="button" class="adm-btn danger cancel">Cancelar</button>{{/if}}
+                    </td>
+                </tr>
+                {{else}}
+                <tr id="empty-row"><td colspan="8">Todavía no hay reservas.</td></tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+
+</section>

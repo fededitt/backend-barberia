@@ -103,3 +103,43 @@ export const renderMyBookings = async (req, res) => {
     res.status(500).send("No pudimos cargar tus turnos. Intentá de nuevo en unos minutos.");
   }
 };
+
+// Panel: servicios (alta, disponibilidad y baja en tiempo real)
+export const renderAdminServices = async (req, res) => {
+  try {
+    const services = await servicesService.getServices();
+
+    res.render("admin-services", {
+      title: "Panel · Servicios",
+      services: services.map(toServiceView),
+      styles: ["/css/admin.css"],
+      scripts: [
+          "https://cdn.jsdelivr.net/npm/sweetalert2@11",
+          "/js/admin.js",
+      ],
+    });
+  } catch (error) {
+    res.status(500).send("No pudimos cargar los servicios.");
+  }
+};
+
+// Panel: reservas (llegan nuevas en tiempo real)
+export const renderAdminBookings = async (req, res) => {
+  try {
+    const bookings = await bookingsService.getBookings();
+
+    res.render("admin-bookings", {
+      title: "Panel · Reservas",
+      bookings: bookings.map(toBookingView),
+      styles: ["/css/admin.css"],
+      scripts: [
+        "https://cdn.jsdelivr.net/npm/sweetalert2@11",
+        "/js/admin.js",
+      ],
+    });
+  } catch (error) {
+    res.status(500).send("No pudimos cargar las reservas.");
+  }
+};
+
+

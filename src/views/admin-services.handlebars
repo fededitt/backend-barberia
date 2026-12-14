@@ -1,0 +1,70 @@
+<section class="mis-turnos">
+
+    <div class="mis-turnos-header">
+        <span>PANEL</span>
+        <h1>SERVICIOS</h1>
+        <p>Los cambios se ven al instante en todos los navegadores abiertos.</p>
+    </div>
+
+    <nav class="admin-tabs">
+        <a href="/views/services" class="activo">Servicios</a>
+        <a href="/views/bookings">Reservas</a>
+    </nav>
+
+    <form id="service-form" class="admin-form">
+        <h2>Nuevo servicio</h2>
+        <div class="datos-grid">
+            <div class="campo-dato">
+                <label for="svc-name">Nombre</label>
+                <input id="svc-name" name="name" placeholder="Ej: Corte clásico" required>
+            </div>
+            <div class="campo-dato">
+                <label for="svc-category">Categoría</label>
+                <input id="svc-category" name="category" placeholder="cabello, barba, combo" required>
+            </div>
+            <div class="campo-dato">
+                <label for="svc-duration">Duración (min)</label>
+                <input id="svc-duration" name="duration" type="number" min="1" required>
+            </div>
+            <div class="campo-dato">
+                <label for="svc-price">Precio</label>
+                <input id="svc-price" name="price" type="number" min="0" required>
+            </div>
+            <div class="campo-dato">
+                <label for="svc-description">Descripción</label>
+                <input id="svc-description" name="description" required>
+            </div>
+            <div class="campo-dato">
+                <label for="svc-available">Disponibilidad</label>
+                <select id="svc-available" name="available">
+                    <option value="true">Disponible</option>
+                    <option value="false">No disponible</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn-turno btn-principal">Crear servicio</button>
+        <p id="form-message" class="aviso-reserva" hidden></p>
+    </form>
+
+    <div id="services-list" class="adm-grid">
+        {{#each services}}
+        <article class="adm-card" data-id="{{_id}}">
+            <h3 class="name">{{name}}</h3>
+            <p class="description">{{description}}</p>
+            <ul>
+                <li>Duración: <span class="duration">{{duration}}</span> min</li>
+                <li>Precio: $<span class="price">{{price}}</span></li>
+                <li>Categoría: <span class="category">{{category}}</span></li>
+            </ul>
+            <span class="estado badge {{#if available}}estado-confirmed ok{{else}}estado-cancelled off{{/if}}">{{#if available}}Disponible{{else}}No disponible{{/if}}</span>
+            <div class="adm-actions">
+                <button type="button" class="adm-btn toggle">Cambiar disponibilidad</button>
+                <button type="button" class="adm-btn danger delete">Eliminar</button>
+            </div>
+        </article>
+        {{else}}
+        <p id="empty-msg" class="adm-vacio">No hay servicios cargados. Creá el primero con el formulario.</p>
+        {{/each}}
+    </div>
+
+</section>
