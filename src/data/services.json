@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Corte clásico",
+    "description": "Corte tradicional con terminación a máquina y tijera.",
+    "duration": 45,
+    "price": 10000,
+    "category": "cabello",
+    "available": true
+  },
+  {
+    "name": "Corte + Barba",
+    "description": "Corte completo acompañado de perfilado de barba.",
+    "duration": 60,
+    "price": 15000,
+    "category": "combo",
+    "available": true
+  },
+  {
+    "name": "Corte Premium",
+    "description": "Corte personalizado, lavado y terminación profesional.",
+    "duration": 60,
+    "price": 13000,
+    "category": "cabello",
+    "available": true
+  },
+  {
+    "name": "Barba",
+    "description": "Perfilado y cuidado completo de barba.",
+    "duration": 30,
+    "price": 7000,
+    "category": "barba",
+    "available": true
+  }
+]
