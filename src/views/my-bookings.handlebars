@@ -1,0 +1,62 @@
+<section class="mis-turnos">
+
+    <div class="mis-turnos-header">
+        <span>{{business.name}}</span>
+        <h1>MIS TURNOS</h1>
+        <p>Ingresá tu email para consultar tus reservas y revisar los detalles de cada turno.</p>
+    </div>
+
+    <form class="form-busqueda" action="/mis-turnos" method="get">
+        <div class="campo-dato">
+            <label for="email-busqueda">Email</label>
+            <input type="email" id="email-busqueda" name="email" value="{{email}}" placeholder="Ej: juan@email.com" required>
+        </div>
+        <button type="submit" class="btn-turno btn-principal">Buscar mis turnos</button>
+    </form>
+
+    <div id="turnos-container" class="turnos-lista">
+
+        {{#if searched}}
+            {{#each bookings}}
+            <article class="turno-reserva-card">
+
+                <div class="turno-card-header">
+                    <div>
+                        <span>TURNO {{statusLabel}}</span>
+                        <h2>{{servicesText}}</h2>
+                    </div>
+                    <strong>{{code}}</strong>
+                </div>
+
+                <div class="turno-card-info">
+                    <div><span>Barbero</span><strong>{{barberName}}</strong></div>
+                    <div><span>Fecha</span><strong>{{date}}</strong></div>
+                    <div><span>Horario</span><strong>{{time}}</strong></div>
+                    <div><span>Total</span><strong>${{total}}</strong></div>
+                </div>
+
+                {{#if canCancel}}
+                <div class="turno-card-footer">
+                    <button type="button" class="btn-cancelar" data-id="{{_id}}">Cancelar turno</button>
+                </div>
+                {{/if}}
+
+            </article>
+            {{else}}
+            <div class="sin-turnos">
+                <h2>No encontramos turnos con ese email</h2>
+                <p>Revisá que esté bien escrito o reservá un turno nuevo.</p>
+                <a href="/reservar" class="btn-turno btn-principal">Reservar turno</a>
+            </div>
+            {{/each}}
+        {{else}}
+            <div class="sin-turnos">
+                <h2>Consultá tus reservas</h2>
+                <p>Ingresá el email que usaste al reservar.</p>
+                <a href="/reservar" class="btn-turno btn-principal">Reservar turno</a>
+            </div>
+        {{/if}}
+
+    </div>
+
+</section>
