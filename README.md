@@ -19,11 +19,12 @@ Completá los valores en `.env` (ver la sección siguiente).
 
 ## Variables de entorno
 
-| Variable | Descripción |
-|-----------------------|
-| `PORT`  Puerto del servidor (ej. `8080`) |
-| `NODE_ENV`  Entorno de ejecución (ej. `development`) |
-| `MONGO_URI` URI de conexión a MongoDB Atlas |
+| Variable | Obligatoria | Descripción |
+|----------|-------------|-------------|
+| `PORT` | Sí | Puerto del servidor (ej. `8080`) |
+| `NODE_ENV` | Sí | Entorno de ejecución (ej. `development`) |
+| `MONGO_URI` | Sí | URI de conexión a MongoDB Atlas |
+
 
 Si falta una variable obligatoria, la app no inicia y muestra cuál es.
 
