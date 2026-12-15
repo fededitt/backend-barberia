@@ -19,16 +19,11 @@ Completá los valores en `.env` (ver la sección siguiente).
 
 ## Variables de entorno
 
-| Variable | Obligatoria | Descripción |
-|----------|-------------|-------------|
-| `PORT` | Sí | Puerto del servidor (ej. `8080`) |
-| `NODE_ENV` | Sí | Entorno de ejecución (ej. `development`) |
-| `MONGO_URI` | Sí | URI de conexión a MongoDB Atlas |
-| `BUSINESS_NAME` | No | Nombre del negocio (por defecto `Blade House`) |
-| `BUSINESS_ADDRESS` | No | Dirección que se muestra en el sitio |
-| `BUSINESS_PHONE` | No | Teléfono que se muestra en el sitio |
-| `BUSINESS_EMAIL` | No | Email que se muestra en el sitio |
-| `BUSINESS_CODE_PREFIX` | No | Prefijo del código de reserva (por defecto `BH`) |
+| Variable | Descripción |
+|-----------------------|
+| `PORT`  Puerto del servidor (ej. `8080`) |
+| `NODE_ENV`  Entorno de ejecución (ej. `development`) |
+| `MONGO_URI` URI de conexión a MongoDB Atlas |
 
 Si falta una variable obligatoria, la app no inicia y muestra cuál es.
 
